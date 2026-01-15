@@ -1,0 +1,396 @@
+/* 
+   Advanced Design System - Austem Landing Page
+   - 8pt Grid System
+   - Modular Scale Typography
+   - 60-30-10 Color Rule
+   - Premium Micro-interactions
+*/
+
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+:root {
+    /* Color Palette (60-30-10 Rule) */
+    --color-bg: #ffffff;
+    /* 60% 주조색 (배경) */
+    --color-surface: #f8f9fa;
+    /* 보조 배경 */
+    --color-primary: #003366;
+    /* 30% 보조색 (Brand Identity) */
+    --color-primary-light: #004d99;
+    --color-accent: #ff6600;
+    /* 10% 강조색 (CTA) */
+    --color-accent-hover: #e65c00;
+
+    --text-main: #1a1a1a;
+    --text-sub: #666666;
+    --text-white: #ffffff;
+
+    /* 8pt Grid & Spacing */
+    --sp-xs: 4px;
+    --sp-s: 8px;
+    --sp-m: 16px;
+    --sp-l: 24px;
+    --sp-xl: 32px;
+    --sp-2xl: 48px;
+    --sp-3xl: 64px;
+    --sp-4xl: 80px;
+
+    /* Modular Type Scale (Ratio: 1.25 Major Third) */
+    --fs-base: 16px;
+    --fs-s: 0.8rem;
+    /* 12.8px */
+    --fs-m: 1rem;
+    /* 16px */
+    --fs-l: 1.25rem;
+    /* 20px */
+    --fs-xl: 1.563rem;
+    /* 25px */
+    --fs-2xl: 1.953rem;
+    /* 31.25px */
+    --fs-3xl: 2.441rem;
+    /* 39.06px */
+
+    --radius-s: 8px;
+    --radius-m: 16px;
+    --radius-l: 24px;
+
+    --shadow-soft: 0 4px 20px rgba(0, 51, 102, 0.08);
+    --shadow-strong: 0 12px 40px rgba(0, 51, 102, 0.15);
+}
+
+/* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Pretendard', -apple-system, sans-serif;
+    background-color: var(--color-bg);
+    color: var(--text-main);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 var(--sp-l);
+}
+
+/* Layout Utilities */
+.section {
+    padding: var(--sp-3xl) 0;
+}
+
+.section.bottom-only {
+    padding-top: 0;
+}
+
+.grey-bg {
+    background-color: var(--color-surface);
+}
+
+/* Typography */
+h1 {
+    font-size: var(--fs-2xl);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    font-size: var(--fs-xl);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+h3 {
+    font-size: var(--fs-l);
+    font-weight: 700;
+}
+
+p {
+    font-size: var(--fs-m);
+}
+
+.sub-title {
+    font-size: var(--fs-s);
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: var(--sp-s);
+}
+
+/* Components */
+.badge {
+    background: var(--color-accent);
+    color: var(--text-white);
+    padding: var(--sp-xs) var(--sp-m);
+    border-radius: 100px;
+    font-size: var(--fs-s);
+    font-weight: 700;
+    display: inline-block;
+    margin-bottom: var(--sp-m);
+}
+
+.cta-button {
+    display: block;
+    width: 100%;
+    padding: var(--sp-m) var(--sp-l);
+    background: var(--color-accent);
+    color: var(--text-white);
+    text-align: center;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: var(--fs-l);
+    border-radius: var(--radius-m);
+    box-shadow: 0 8px 24px rgba(255, 102, 0, 0.3);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.cta-button:active {
+    transform: scale(0.96);
+}
+
+/* Header & Hero: Z-Pattern */
+.hero {
+    position: relative;
+    height: 95vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    background: url('images/hero-family.png') no-repeat center center/cover;
+    color: var(--text-white);
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.3) 40%, rgba(0, 0, 0, 0.8) 100%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.hero p {
+    margin: var(--sp-m) 0 var(--sp-xl);
+    opacity: 0.9;
+}
+
+/* Trust Bar: Social Proof */
+.trust-bar {
+    background: var(--color-primary);
+    padding: var(--sp-m) 0;
+    text-align: center;
+}
+
+.trust-bar p {
+    color: var(--text-white);
+    font-size: var(--fs-s);
+    font-weight: 600;
+    opacity: 0.8;
+}
+
+/* Benefits Section: Chunking */
+.price-card {
+    background: var(--color-bg);
+    border: 2px solid var(--color-primary);
+    border-radius: var(--radius-l);
+    padding: var(--sp-xl);
+    text-align: center;
+    margin-bottom: var(--sp-xl);
+    position: relative;
+    overflow: hidden;
+}
+
+.price-card::after {
+    content: 'BEST';
+    position: absolute;
+    top: 10px;
+    right: -30px;
+    background: var(--color-accent);
+    color: white;
+    padding: 2px 40px;
+    font-size: 10px;
+    font-weight: 900;
+    transform: rotate(45deg);
+}
+
+.price-label {
+    font-size: var(--fs-m);
+    font-weight: 700;
+    margin-bottom: var(--sp-s);
+}
+
+.price-old {
+    text-decoration: line-through;
+    color: var(--text-sub);
+    margin-right: var(--sp-s);
+}
+
+.price-new {
+    font-size: var(--fs-3xl);
+    font-weight: 900;
+    color: var(--color-accent);
+}
+
+.grid-stack {
+    display: grid;
+    gap: var(--sp-m);
+}
+
+.info-card {
+    background: var(--color-white);
+    padding: var(--sp-l);
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(0, 51, 102, 0.05);
+}
+
+.info-card h4 {
+    color: var(--color-primary);
+    margin-bottom: var(--sp-s);
+}
+
+/* Table Section */
+.table-group-head {
+    background: #f1f4f8;
+    padding: var(--sp-s) var(--sp-l);
+    font-size: var(--fs-s);
+    font-weight: 800;
+    color: var(--color-primary-light);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.table-body {
+    background: var(--color-bg);
+    border-radius: var(--radius-m);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+}
+
+.table-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--sp-m) var(--sp-l);
+    border-bottom: 1px solid var(--color-surface);
+}
+
+.table-row:last-child {
+    border-bottom: none;
+}
+
+.table-row.header {
+    background: var(--color-primary);
+    color: var(--text-white);
+    font-weight: 700;
+}
+
+.table-row.featured {
+    background: rgba(255, 102, 0, 0.05);
+}
+
+.table-row .price {
+    font-weight: 800;
+    color: var(--color-primary);
+}
+
+.table-row.featured .price {
+    color: var(--color-accent);
+    font-size: var(--fs-l);
+}
+
+/* Hero Variants */
+.hero.emotional {
+    background: url('images/hero-family.png') no-repeat center center/cover;
+}
+
+/* FAQ Accordion */
+.faq-item {
+    background: var(--color-bg);
+    margin-bottom: var(--sp-s);
+    border-radius: var(--radius-s);
+    overflow: hidden;
+    border: 1px solid var(--color-surface);
+}
+
+.faq-title {
+    padding: var(--sp-m) var(--sp-l);
+    cursor: pointer;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.faq-content {
+    padding: 0 var(--sp-l) var(--sp-m);
+    color: var(--text-sub);
+    font-size: var(--fs-s);
+}
+
+/* Sticky Navigation: Conversion Hook */
+.sticky-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: var(--sp-m);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    display: flex;
+    gap: var(--sp-s);
+    z-index: 1000;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.nav-link {
+    flex: 1;
+    text-align: center;
+    padding: var(--sp-m);
+    border-radius: var(--radius-s);
+    text-decoration: none;
+    font-weight: 800;
+    font-size: var(--fs-m);
+}
+
+.nav-link.secondary {
+    background: var(--color-primary);
+    color: var(--text-white);
+}
+
+.nav-link.primary {
+    background: var(--color-accent);
+    color: var(--text-white);
+    box-shadow: 0 4px 12px rgba(255, 102, 0, 0.3);
+}
+
+/* Footer */
+.footer {
+    padding: var(--sp-3xl) 0 var(--sp-4xl);
+    text-align: center;
+    font-size: var(--fs-s);
+    color: var(--text-sub);
+    background: var(--color-surface);
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: var(--fs-2xl);
+    }
+}
